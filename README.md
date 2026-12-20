@@ -1,16 +1,53 @@
-# React + Vite
+GL-APP : catalogue d'articles
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application web de gestion d'un petit catalogue d'articles, réalisée avec React dans le cadre du cours de développement frontend (L2 Génie logiciel, ISI Dakar).
 
-Currently, two official plugins are available:
+Auteur : Soumaré Synkhé
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Fonctionnalités
 
-## React Compiler
+• Accueil : page de bienvenue.
+• Catalogue : affichage des articles sous forme de cartes (catégorie, nom, prix en FCFA).
+• Détail d'un article : catégorie, nom, prix, description et retour au catalogue.
+• Ajout d'un article : formulaire (nom, catégorie, prix, description) avec validation ; le nouvel article apparaît dans le catalogue.
+• Contact : page avec l'adresse e-mail.
+• Navigation entre les pages sans rechargement.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Technologies
 
-## Expanding the Oxlint configuration
+• React
+• Vite
+• React Router (react-router-dom)
+• Tailwind CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Installation et lancement
+
+Prérequis : Node.js installé.
+
+git clone https://github.com/soumareSinkhe02/gl-app-catalogue.git
+cd gl-app-catalogue,
+npm install
+npm run dev
+
+Ouvre ensuite l'adresse affichée dans le terminal (par défaut http://localhost:5173).
+
+Pour créer la version de production :
+
+npm run build
+
+Structure du projet
+
+src/
+├── page/
+│ ├── Accueil.jsx
+│ ├── Catalogue.jsx
+│ ├── Detail.jsx
+│ ├── Formulaire.jsx
+│ └── Contact.jsx
+├── App.jsx # routes, navigation et liste des articles (état)
+├── main.jsx
+└── index.css
+
+Remarque
+
+Les articles sont conservés dans l'état de l'application (useState) : les articles ajoutés disparaissent lorsque la page est rechargée.

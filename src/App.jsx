@@ -38,7 +38,6 @@ console.log(ajouterProduit);
                 <Route path='/catalogue' element={<Catalogue produits={produits} />} />
                 <Route path='/contact' element={<Contact/>} />
                 <Route path='/catalogue/:id' element={<Detail produits={produits} />} />
-                {/* <Route path='/catalogue/nouveau' element={<Formulaire/>} /> */}
                 <Route path='/catalogue/nouveau' element={<Formulaire ajouterProduit={ajouterProduit} />} />
             </Routes>
 
