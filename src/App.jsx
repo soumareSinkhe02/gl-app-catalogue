@@ -4,6 +4,7 @@ import Catalogue from './page/Catalogue';
 import Contact from './page/Contact';
 import Detail from './page/Detail';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import Formulaire from './page/Formulaire';
 
 export default function App() {
   const [produits, setProduits] = useState ([
@@ -12,6 +13,12 @@ export default function App() {
 },
     {id:3, titre: "Clavier Mécanique Sans Fil", categorie: "ACCESSOIRES", prix: 45000, description: "Clavier mécanique sans fil offrant une frappe précise, réactive et une connexion Bluetooth stable."}
   ]);
+
+  const ajouterProduit = (nouveau) => {
+    setProduits([...produits, nouveau]);
+  };
+
+console.log(ajouterProduit);
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-slate-50 text-slate-800">
@@ -28,9 +35,11 @@ export default function App() {
         <main className='max-w-4xl px-5 py-10 mx-auto'>
             <Routes>
                 <Route path='/' element={<Accueil/>} />
-                <Route path='/catalogue' element={<Catalogue produits={produits}/>} />
+                <Route path='/catalogue' element={<Catalogue produits={produits} />} />
                 <Route path='/contact' element={<Contact/>} />
                 <Route path='/catalogue/:id' element={<Detail produits={produits} />} />
+                {/* <Route path='/catalogue/nouveau' element={<Formulaire/>} /> */}
+                <Route path='/catalogue/nouveau' element={<Formulaire ajouterProduit={ajouterProduit} />} />
             </Routes>
 
         </main>
