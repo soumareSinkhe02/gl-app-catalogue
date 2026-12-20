@@ -6,12 +6,16 @@ export default function Formulaire({ ajouterProduit }) {
     const [prix, setPrix] = useState("");
     const [categorie, setCategorie] = useState("INFORMATIQUE");
     const [description, setDescription] = useState("");
+    const [erreur, setErreur] = useState("");
 
     const navigate = useNavigate();
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        if(nom.trim() === "") return;
+        if(nom.trim() === "") {
+            setErreur("Le nom est obligatoire.");
+            return;
+        }
         
         const nouveau = {
             id: Date.now(),
@@ -29,7 +33,11 @@ export default function Formulaire({ ajouterProduit }) {
             <h1 className="text-2xl font-bold text-slate-900 mb-6">Ajouter un nouvel article</h1>
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <label className="text-sm font-semibold text-slate-700" htmlFor="nom">Nom de l'article</label>
-                <input className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500" type="text" placeholder="Ex. Souris" id="nom" required value={nom} onChange={(e) => setNom(e.target.value)} />
+                <input className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500" type="text" placeholder="Ex. Souris" id="nom" required value={nom} onChange={(e) => {
+                    setNom(e.target.value)
+                    setErreur("")
+                    }} />
+                {erreur && <p className="text-red-600 text-sm">{erreur}</p>}
                     
                 <label className="text-sm font-semibold text-slate-700" htmlFor="cat">Catégorie</label>
                 <select className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-green-500" id="cat" value={categorie} onChange={(e) => setCategorie(e.target.value)}>
