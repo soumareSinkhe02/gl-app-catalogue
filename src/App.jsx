@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Accueil from './page/Accueil';
 import Catalogue from './page/Catalogue';
 import Contact from './page/Contact';
+import Detail from './page/Detail';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 
 export default function App() {
@@ -21,7 +22,6 @@ export default function App() {
                 <Link to="/">Accueil</Link>
                 <Link to="/catalogue">Catalogue</Link>
                 <Link to="/contact">Contact</Link>
-
             </div>
           </div>
         </nav>
@@ -30,6 +30,7 @@ export default function App() {
                 <Route path='/' element={<Accueil/>} />
                 <Route path='/catalogue' element={<Catalogue produits={produits}/>} />
                 <Route path='/contact' element={<Contact/>} />
+                <Route path='/catalogue/:id' element={<Detail produits={produits} />} />
             </Routes>
 
         </main>
